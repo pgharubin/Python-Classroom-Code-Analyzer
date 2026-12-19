@@ -31,3 +31,19 @@ def analyze_structure(source_code: str) -> dict:
             isinstance(node, ast.FunctionDef) for node in nodes
         ),
     }
+
+def check_required_functions(source_code: str, required_names: list[str]) -> dict[str, bool]:
+    """Check for required top-level functions without executing student code."""
+
+    tree = ast.parse(source_code)
+
+    defined_functions = {
+        node.name
+        for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+
+    return {
+        name: name in defined_functions
+        for name in required_names
+    }
